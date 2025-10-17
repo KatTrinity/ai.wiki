@@ -1,12 +1,10 @@
 # 📚 Wiki
 
-# 📚 Wiki
-
 - [[Home|Home]]
 <details><summary>Getting Started</summary>
-[[Overview|Getting-Started/Overview]]  
-[[Install / Setup|Getting-Started/Install-Setup]]  
-[[Quick Start|Getting-Started/Quick-Start]]  
+[[Overview|Getting-Started/Overview]]<br>  
+[[Install / Setup|Getting-Started/Install-Setup]]<br>  
+[[Quick Start|Getting-Started/Quick-Start]]<br>  
 </details>
 <details><summary>User Guide</summary>
   - [[Common Rule of Thumb for Scripts|Guides/Common-Tasks]]
