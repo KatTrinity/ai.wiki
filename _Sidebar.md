@@ -8,9 +8,9 @@
 </details>
 
 <details><summary>User Guide</summary>
-  [[Common Rule of Thumb for Scripts|Guides/Common-Tasks]]<br> 
-  [[Troubleshooting|Guides/Troubleshooting]]<br> 
-  [[FAQ|Guides/FAQ]]<br> 
+    [[Common Rule of Thumb for Scripts|Guides/Common-Tasks]]<br> 
+    [[Troubleshooting|Guides/Troubleshooting]]<br> 
+    [[FAQ|Guides/FAQ]]<br> 
 </details>
 
 <details><summary>Scripts</summary>
