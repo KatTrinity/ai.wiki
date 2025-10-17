@@ -24,31 +24,31 @@
   - [[]]<br> 
   - [[]]<br> 
   - [[]]<br> 
-
+</details>
 <details><summary>Architecture</summary>
   - [[API Reference|Reference/API]]<br> 
   - [[CLI Commands|Reference/CLI]]<br> 
   - [[Config Options|Reference/Config]]<br> 
-
+</details>
 <details><summary>Architecture</summary>
   - [[System Diagram|Architecture/System-Diagram]]<br> 
   - [[Data Model|Architecture/Data-Model]]<br> 
-
+</details>
 <details><summary>Project 1</summary>
   - [[Roadmap|Project/Roadmap]]<br> 
   - [[Changelog|Project/Changelog]]<br> 
   - [[Contributing|Project/Contributing]]<br> 
-
+</details>
 <details><summary>Project 2</summary>
   - [[Roadmap|Project/Roadmap]]<br> 
   - [[Changelog|Project/Changelog]]<br> 
   - [[Contributing|Project/Contributing]]<br> 
-
+</details>
 <details><summary>Project 3</summary>
   - [[Roadmap|Project/Roadmap]]<br> 
   - [[Changelog|Project/Changelog]]<br> 
   - [[Contributing|Project/Contributing]]<br> 
-
+</details>
 <details><summary>Meta</summary>
   - [[Glossary|Meta/Glossary]]<br> 
   - [[Release Process|Meta/Release-Process]]<br> 
