@@ -6,47 +6,53 @@
 [[Install / Setup|Getting-Started/Install-Setup]]<br>  
 [[Quick Start|Getting-Started/Quick-Start]]<br>  
 </details>
+
 <details><summary>User Guide</summary>
-  - [[Common Rule of Thumb for Scripts|Guides/Common-Tasks]]
-  - [[Troubleshooting|Guides/Troubleshooting]]
-  - [[FAQ|Guides/FAQ]]
+  - [[Common Rule of Thumb for Scripts|Guides/Common-Tasks]]<br> 
+  - [[Troubleshooting|Guides/Troubleshooting]]<br> 
+  - [[FAQ|Guides/FAQ]]<br> 
 </details>
 
-- Scripts 
-  - [[]]
-  - [[]]
-  - [[]]
-  - [[]]
-  - [[]]
-  - [[]]
-  - [[]]
-  - [[]]
-  - [[]]
-  - [[]]
-- Reference
-  - [[API Reference|Reference/API]]
-  - [[CLI Commands|Reference/CLI]]
-  - [[Config Options|Reference/Config]]
-- Architecture
-  - [[System Diagram|Architecture/System-Diagram]]
-  - [[Data Model|Architecture/Data-Model]]
-- Project 1
-  - [[Roadmap|Project/Roadmap]]
-  - [[Changelog|Project/Changelog]]
-  - [[Contributing|Project/Contributing]]
-- Project 2
-  - [[Roadmap|Project/Roadmap]]
-  - [[Changelog|Project/Changelog]]
-  - [[Contributing|Project/Contributing]]
-- Project 3
-  - [[Roadmap|Project/Roadmap]]
-  - [[Changelog|Project/Changelog]]
-  - [[Contributing|Project/Contributing]]
-- Meta
-  - [[Glossary|Meta/Glossary]]
-  - [[Release Process|Meta/Release-Process]]
+<details><summary>Scripts</summary>
+  - [[]]<br> 
+  - [[]]<br> 
+  - [[]]<br> 
+  - [[]]<br> 
+  - [[]]<br> 
+  - [[]]<br> 
+  - [[]]<br> 
+  - [[]]<br> 
+  - [[]]<br> 
+  - [[]]<br> 
+
+<details><summary>Architecture</summary>
+  - [[API Reference|Reference/API]]<br> 
+  - [[CLI Commands|Reference/CLI]]<br> 
+  - [[Config Options|Reference/Config]]<br> 
+
+<details><summary>Architecture</summary>
+  - [[System Diagram|Architecture/System-Diagram]]<br> 
+  - [[Data Model|Architecture/Data-Model]]<br> 
+
+<details><summary>Project 1</summary>
+  - [[Roadmap|Project/Roadmap]]<br> 
+  - [[Changelog|Project/Changelog]]<br> 
+  - [[Contributing|Project/Contributing]]<br> 
+
+<details><summary>Project 2</summary>
+  - [[Roadmap|Project/Roadmap]]<br> 
+  - [[Changelog|Project/Changelog]]<br> 
+  - [[Contributing|Project/Contributing]]<br> 
+
+<details><summary>Project 3</summary>
+  - [[Roadmap|Project/Roadmap]]<br> 
+  - [[Changelog|Project/Changelog]]<br> 
+  - [[Contributing|Project/Contributing]]<br> 
+
+<details><summary>Meta</summary>
+  - [[Glossary|Meta/Glossary]]<br> 
+  - [[Release Process|Meta/Release-Process]]<br> 
 
 ---
 
 🔎 **Jump to:** [[All Pages|_pages]] • [[Tags|Meta/Tags]]
-
