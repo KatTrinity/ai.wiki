@@ -4,12 +4,10 @@
 
 - [[Home|Home]]
 <details><summary>Getting Started</summary>
-- Getting Started
-  - [[Overview|Getting-Started/Overview]]
-  - [[Install / Setup|Getting-Started/Install-Setup]]
-  - [[Quick Start|Getting-Started/Quick-Start]]
+  [[Overview|Getting-Started/Overview]]
+  [[Install / Setup|Getting-Started/Install-Setup]]
+  [[Quick Start|Getting-Started/Quick-Start]]
 </details>
-
 <details><summary>User Guide</summary>
   - [[Common Rule of Thumb for Scripts|Guides/Common-Tasks]]
   - [[Troubleshooting|Guides/Troubleshooting]]
