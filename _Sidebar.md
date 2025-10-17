@@ -10,11 +10,11 @@
   - [[Troubleshooting|Guides/Troubleshooting]]
   - [[FAQ|Guides/FAQ]]
 - Scripts 
-  - [[]]
-    - []
-  - [[]]
-  - [[]]
-  - [[]]
+  - [[Page Name|Label]]
+    - [[Page Name|Label]]
+  - [[Page Name|Label]]
+  - [[Page Name|Label]]
+  - [[Page Name|Label]]
   - [[]]
   - [[]]
   - [[]]
@@ -43,6 +43,21 @@
 - Meta
   - [[Glossary|Meta/Glossary]]
   - [[Release Process|Meta/Release-Process]]
+
+
+- [[Home|Home]]
+
+- Getting Started
+  - [[Overview|Getting-Started/Overview]]
+
+- User Guide
+  - [[Guide Index|User-Guide/Index]]
+
+- Architecture
+  - [[System Diagram|Architecture/System-Diagram]]
+
+- Retrieval Engine
+  - [[Overview|Retrieval-Engine/Overview]]
 
 ---
 
