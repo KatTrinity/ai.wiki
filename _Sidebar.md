@@ -1,6 +1,6 @@
 # 📚 Wiki
 
-- [[Home|Home]]
+[[Home|Home]]<br>  
 <details><summary>Getting Started</summary>
 [[Overview|Getting-Started/Overview]]<br>  
 [[Install / Setup|Getting-Started/Install-Setup]]<br>  
