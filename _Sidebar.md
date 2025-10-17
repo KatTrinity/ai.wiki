@@ -1,19 +1,21 @@
 # 📚 Wiki
 
+# 📚 Wiki
+
 - [[Home|Home]]
 <details><summary>Getting Started</summary>
-
 - Getting Started
-</details>
-<details><summary>User Guide</summary>
-
   - [[Overview|Getting-Started/Overview]]
   - [[Install / Setup|Getting-Started/Install-Setup]]
   - [[Quick Start|Getting-Started/Quick-Start]]
-- Guides
+</details>
+
+<details><summary>User Guide</summary>
   - [[Common Rule of Thumb for Scripts|Guides/Common-Tasks]]
   - [[Troubleshooting|Guides/Troubleshooting]]
   - [[FAQ|Guides/FAQ]]
+</details>
+
 - Scripts 
   - [[]]
   - [[]]
@@ -51,3 +53,4 @@
 ---
 
 🔎 **Jump to:** [[All Pages|_pages]] • [[Tags|Meta/Tags]]
+
