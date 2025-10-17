@@ -45,20 +45,29 @@
   - [[Release Process|Meta/Release-Process]]
 
 
+# Wiki
+
 - [[Home|Home]]
 
-- Getting Started
-  - [[Overview|Getting-Started/Overview]]
+<details><summary>Getting Started</summary>
 
-- User Guide
-  - [[Guide Index|User-Guide/Index]]
+- [[Overview|Getting-Started/Overview]]
 
-- Architecture
-  - [[System Diagram|Architecture/System-Diagram]]
+</details>
 
-- Retrieval Engine
-  - [[Overview|Retrieval-Engine/Overview]]
+<details><summary>User Guide</summary>
 
+- [[Guide Index|User-Guide/Index]]
+
+</details>
+
+<details><summary>Architecture</summary>
+
+- [[System Diagram|Architecture/System-Diagram]]
+
+</details>
+
+<details><summary>Retrieval Engine</summary>
 ---
 
 🔎 **Jump to:** [[All Pages|_pages]] • [[Tags|Meta/Tags]]
