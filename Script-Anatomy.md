@@ -1,8 +1,5 @@
 <html>
 <body>
-<!--StartFragment--><html><head></head><body><p>Perfect. Let’s get into it — no buzzwords, no overcomplication.<br>
-By the end of this, you’ll <em>see</em> how a Python script is structured, and why it’s shaped the way it is.</p>
-<hr>
 <h2>🧱 Lesson 1: The Shape of a Python Script</h2>
 <p>Think of a Python file (<code inline="">.py</code>) like a <strong>stage play</strong>:</p>
 
@@ -114,15 +111,14 @@ if __name__ == "__main__":
     main()
 </code></pre>
 <hr>
-<p>Would you like me to give you a <strong>visual diagram</strong> next (how Python reads this top-to-bottom, like a flow), or jump right into <strong>Lesson 2: Variables, Data, and Printing</strong>?</p></body></html><!--EndFragment-->
+
 </body>
 </html>
 
-why is it structured like this --> if __name__ == "__main__":  
+<p>Why is it structured like this --> if __name__ == "__main__":  </p>
 <html>
 <body>
-<!--StartFragment--><html><head></head><body><p>Excellent question — this line is one of Python’s most <em>mysterious-looking</em> ones, but once you understand the “why,” it suddenly makes perfect sense.</p>
-<p>Let’s decode it slowly.</p>
+
 <hr>
 <h2>🧠 What’s Going On</h2>
 <p>When Python runs a file, it sets a hidden variable called <code inline="">__name__</code>.<br>
@@ -173,8 +169,7 @@ You import it from another file | "the module’s name" (e.g. "myscript") | It�
 </html>
 <html>
 <body>
-<!--StartFragment--><html><head></head><body><p>Perfect 👏 — let’s <em>see</em> it in action.<br>
-Below are two small examples: <strong>one without the guard</strong>, and <strong>one with it</strong>.</p>
+
 <p>We’ll use two files just like real projects do:</p>
 <hr>
 <h2>🧩 Example 1: <em>Without</em> the Guard</h2>
@@ -256,8 +251,7 @@ Import file | "helper" | ❌ No | Only functions load
 </ul>
 <p>That way you can later import your script into other tools (like your AI pipeline) without it executing automatically.</p>
 <hr>
-<p>Would you like the <strong>next step</strong> to show how to combine this guard with a proper <code inline="">main()</code> function (the next layer of structure)?<br>
-That’s a natural bridge to Lesson 2: variables and flow.</p></body></html><!--EndFragment-->
+
 </body>
 </html>
 Great question — the names look similar but mean different things.
@@ -620,5 +614,5 @@ Short answer: **it can be empty**—and sometimes you don’t even need the file
 * **Monorepo/shared package spread across dirs:** consider **no file** (namespace package).
 * Only add code later when you *actually* need it.
 
-If you want, I can glance at your planned folder layout and tell you whether to keep it empty, omit it, or put a tiny public API in there.
+
 
