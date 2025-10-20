@@ -259,3 +259,599 @@ Import file | "helper" | ❌ No | Only functions load
 That’s a natural bridge to Lesson 2: variables and flow.</p></body></html><!--EndFragment-->
 </body>
 </html>
+Great question — the names look similar but mean different things.
+
+### The short answer
+
+* `__name__` ➜ a **built-in variable** that Python sets for every module.
+* `"__main__"` ➜ a **string literal** you compare `__name__` to.
+
+You never “use `_main_`” by itself. You **compare** the variable `__name__` to the string `"__main__"`:
+
+```python
+if __name__ == "__main__":
+    main()
+```
+
+### What `__name__` can be
+
+* When you **run a file directly**: `__name__ == "__main__"`.
+* When you **import** that file as a module: `__name__ == "<module_name>"` (e.g., `"helper"`).
+* In the **REPL / notebook**: `__name__ == "__main__"`.
+* When you run **`python -m package.module`**: for that `module`, `__name__ == "__main__"`.
+
+### When to use the guard
+
+Put the guard in files that can be both:
+
+1. executed as scripts **and**
+2. imported as libraries.
+
+```python
+def main():
+    ...
+
+if __name__ == "__main__":  # only runs on direct execution
+    main()
+```
+
+### Common pitfalls
+
+* Use **double underscores**: `__name__`, `"__main__"`, not single.
+* Don’t assign to `__name__` (it’s set by Python).
+* Don’t put heavy “do stuff” code at top-level if the file may be imported—wrap it under the guard or inside `main()`.
+
+### Bonus: packages
+
+* A file named `package/__main__.py` runs if you do `python -m package`. Inside it you’ll still use the same guard pattern if you want to allow importing without auto-run.
+
+If you want, I can show a tiny package example with `__main__.py` next, or we can roll into Lesson 2 (variables + flow) and start building a `main()`-driven script.
+
+so it always looks like this --> if __name__ == "__main__": 
+Pretty much, yes—that exact line (with the double underscores) is the standard, idiomatic pattern:
+
+```python
+if __name__ == "__main__":
+    main()
+```
+
+Quick truths:
+
+* `__name__` is a variable Python sets.
+* `"__main__"` is the literal string you compare it to.
+* Quotes can be single or double; the underscores and casing must match exactly.
+
+When you use it
+
+* Use it in files that might be **run directly** *and* **imported** elsewhere.
+* Omit it in pure **library modules** (meant only to be imported).
+
+Common variants you’ll see
+
+```python
+if __name__ == "__main__":
+    main()  # simplest
+
+if __name__ == "__main__":
+    import sys
+    sys.exit(main())  # proper exit codes for CLI scripts
+
+if __name__ == "__main__":
+    parser = make_parser()
+    args = parser.parse_args()
+    sys.exit(main(args))  # with argparse
+```
+
+Package note
+
+* For `python -m yourpackage`, Python runs `yourpackage/__main__.py`. Inside that file you can still use the same guard if you want to allow importing it without auto-running.
+
+If this is clear, we can roll into Lesson 2 (Variables + Flow) and wire up a tiny `main()` that reads a filename from args and prints a count—your first real script scaffold.
+
+Short answer: **no**—only files that you might run directly need it.
+Use the guard **when a file can act as both** a runnable script **and** an importable module. Skip it for pure helper modules.
+
+### ✅ Put the guard in these cases
+
+* **CLI / entrypoints**: the file is meant to be executed (`python tool.py`).
+* **Modules with a demo or smoke test** at the bottom (handy for quick checks).
+* **Examples/tutorial files** that you sometimes run, sometimes import.
+* **Package launcher**: `yourpkg/__main__.py` for `python -m yourpkg`.
+
+```python
+# tool.py (entrypoint)
+def main():
+    ...
+
+if __name__ == "__main__":
+    import sys
+    sys.exit(main())
+```
+
+### ❌ Skip the guard in these cases
+
+* **Pure helper/library modules**: only functions/classes/constants, no top-level behavior.
+* **Data-only / constants files**.
+* **Plugin modules** whose whole job is to be imported (and ideally have no side effects on import).
+
+```python
+# helpers.py (pure library)
+def normalize_name(s: str) -> str:
+    return " ".join(s.split()).title()
+```
+
+### Why not put it everywhere?
+
+* It adds noise where it’s never used.
+* It tempts you to put runnable code in files that should stay side-effect free.
+* Clean separation makes testing and reuse easier.
+
+### Quick decision checklist
+
+* **Will I ever `python this_file.py`?** → Yes → add guard.
+* **Is this file only imported by others?** → Yes → no guard.
+* **Do I want a tiny self-test/demo at the bottom?** → Add guard and put demo there.
+* **Is this the package runner (`__main__.py`)?** → Must have runnable code (often with the guard pattern too).
+
+### Minimal project shape (where the guard goes)
+
+```
+mytool/
+├─ __init__.py            # no guard
+├─ helpers.py             # no guard (pure library)
+├─ core.py                # optional guard for demo/tests
+└─ __main__.py            # yes: entrypoint for `python -m mytool`
+```
+
+If you want, we can set up a tiny two-file project next (entrypoint + helpers) so you can feel the difference in practice.
+ Great question. `__init__.py` is the file that turns a folder into a **package** (i.e., something you can `import`). Think of it as the package’s “front desk.”
+
+### What it does (in practice)
+
+* **Marks a directory as a package** so you can write `import mypkg` (classic behavior).
+* **Runs when the package is imported** → good place for light setup.
+* **Controls the public API** you expose from the package.
+
+### Typical things you put inside
+
+```python
+# mypkg/__init__.py
+
+# 1) Package version (handy for logging/CLI)
+__version__ = "0.1.0"
+
+# 2) Re-export key functions/classes so users can do:
+#    from mypkg import useful_fn
+from .core import useful_fn, Processor
+
+# 3) Optional: define what `from mypkg import *` exposes
+__all__ = ["useful_fn", "Processor", "__version__"]
+```
+
+### When you need it vs. when you don’t
+
+* **Needed** if you want to run code on import or curate the API (re-exports, `__version__`, etc.).
+* **Optional** in modern Python: folders can be packages **without** `__init__.py` (implicit/namespace packages, Python 3.3+).
+  Use this when you just want the folder to be importable and don’t need init code.
+
+### Do / Don’t
+
+**Do**
+
+* Keep it **lightweight** (imports, constants, re-exports).
+* Treat it as the package’s **public face** (what users import).
+
+**Don’t**
+
+* Put heavy logic, I/O, or side effects here (slow imports hurt everyone).
+* Create circular imports by eagerly importing everything; re-export only what’s needed.
+
+### Tiny package shape
+
+```
+mypkg/
+├─ __init__.py        # public API, version, light glue
+├─ core.py            # real logic
+└─ utils.py           # helpers
+```
+
+Now importing feels clean:
+
+```python
+from mypkg import useful_fn, __version__
+```
+
+If you want, next I can show how `__init__.py` + `__main__.py` work together so `python -m mypkg` runs your tool while still offering a tidy import API. 
+
+Awesome — here’s a tiny, concrete example showing how `__init__.py` (public API) and `__main__.py` (runnable entrypoint) work together.
+
+---
+
+# 📦 Package layout
+
+```
+mytool/
+├─ __init__.py      # public API (what users import)
+├─ __main__.py      # entrypoint for: python -m mytool
+├─ core.py          # real logic lives here
+└─ utils.py         # helpers
+```
+
+---
+
+## `core.py` — real logic
+
+```python
+# mytool/core.py
+from .utils import normalize
+
+def count_words(text: str) -> int:
+    return len(normalize(text).split())
+```
+
+## `utils.py` — helpers
+
+```python
+# mytool/utils.py
+def normalize(s: str) -> str:
+    return " ".join(s.strip().split())
+```
+
+## `__init__.py` — package “front desk”
+
+```python
+# mytool/__init__.py
+__version__ = "0.1.0"
+
+# Re-export so users can import from the top-level:
+from .core import count_words
+
+__all__ = ["count_words", "__version__"]
+```
+
+Now people can do:
+
+```python
+from mytool import count_words, __version__
+```
+
+## `__main__.py` — runnable CLI
+
+```python
+# mytool/__main__.py
+import sys
+import argparse
+from . import __version__
+from .core import count_words
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(prog="mytool", description="Word counter")
+    parser.add_argument("text", nargs="*", help="Text to count")
+    args = parser.parse_args(argv)
+
+    text = " ".join(args.text) if args.text else sys.stdin.read()
+    print(count_words(text))
+    return 0
+
+if __name__ == "__main__":
+    sys.exit(main())
+```
+
+---
+
+## How to run it
+
+### 1) As a module (preferred for packages)
+
+From the parent folder (the one **containing** `mytool/`):
+
+```bash
+python -m mytool "Hello   world!"
+```
+
+Output:
+
+```
+2
+```
+
+Pipe input works too:
+
+```bash
+echo "Cali makes scythes" | python -m mytool
+```
+
+Output:
+
+```
+3
+```
+
+### 2) As a library (import the API)
+
+```python
+>>> from mytool import count_words, __version__
+>>> __version__
+'0.1.0'
+>>> count_words("  Amerack   speaks  in edges ")
+4
+```
+
+---
+
+## Why this split is great
+
+* `__init__.py` gives you a **clean import surface** (`from mytool import count_words`).
+* `__main__.py` gives you a **clean entrypoint** (`python -m mytool`).
+* `core.py` & `utils.py` keep logic **testable and side-effect-free**.
+
+---
+
+## Tiny practice (your turn)
+
+* Change `count_words` to return a dict like `{"words": N, "chars": M}` and have `__main__.py` print both.
+* Add `--json` to print a JSON object instead of plain text when requested.
+
+If you want, I can turn that into a step-by-step exercise next and we’ll build it together.
+
+
+Short answer: **it can be empty**—and sometimes you don’t even need the file at all.
+
+### What’s valid
+
+* **Empty `__init__.py`** ✅
+  Turns the folder into a classic package and runs no code on import.
+
+* **No `__init__.py`** (Python 3.3+) ✅
+  That’s a *namespace package*. The folder is still importable if it’s on the path. Useful when one logical package is spread across multiple directories. Many simple projects still include `__init__.py` for clarity.
+
+### When to put *something* in it
+
+* You want a **version string**: `__version__ = "0.1.0"`.
+* You want to **re-export** a clean API:
+
+  ```python
+  from .core import count_words
+  __all__ = ["count_words", "__version__"]
+  ```
+* You need very **light setup** on import (avoid heavy I/O or side effects).
+
+### Practical rule of thumb
+
+* **Small/solo project:** add an (initially) **empty `__init__.py`** for clarity.
+* **Monorepo/shared package spread across dirs:** consider **no file** (namespace package).
+* Only add code later when you *actually* need it.
+
+If you want, I can glance at your planned folder layout and tell you whether to keep it empty, omit it, or put a tiny public API in there.
+
+Here’s your no-nonsense **Python Variables Cheat Sheet** — patterns first, then tiny examples, then “don’t step on these rakes.”
+
+---
+
+# 🧠 Mental models (what a “variable” really is)
+
+* **Names → bindings to objects.** You don’t store values *in* variables; you bind a *name* to an *object*.
+* **Objects have type + mutability.** Lists/dicts/sets are mutable; ints/str/tuples are (effectively) immutable.
+* **Scope follows LEGB.** Lookup order: **L**ocal → **E**nclosing (closures) → **G**lobal (module) → **B**uiltins.
+
+---
+
+## ✍️ Naming & style (PEP 8)
+
+* `snake_case` for variables, `UPPER_CASE` for constants, `_leading_underscore` for “internal”.
+* Be specific: `row_count`, not `x`.
+* Avoid shadowing builtins: don’t name a variable `list`, `dict`, `id`, `sum`, etc.
+
+---
+
+## 🌍 Scope & lifetime (LEGB)
+
+```python
+X = 10  # module-global (file-level)
+
+def outer():
+    y = 20  # local to outer
+
+    def inner():
+        nonlocal y     # refers to y in outer()
+        global X       # refers to module-level X
+        y += 1
+        X += 1
+        return y, X
+    return inner()
+```
+
+* Use `nonlocal` to modify a name in the **enclosing function** scope.
+* Use `global` to modify a **module-level** name (rare; see “Globals” below).
+
+---
+
+## 🧱 Assignment patterns (binding tricks)
+
+```python
+# Multiple assignment / unpacking
+a, b = 1, 2
+x, *middle, z = [1,2,3,4,5]   # x=1, middle=[2,3,4], z=5
+
+# Swap without temp
+a, b = b, a
+
+# Walrus (assign inside an expression) – use sparingly
+if (n := len(items)) > 100:
+    print(n)
+```
+
+---
+
+## 🔁 Mutability & copies (avoid spooky bugs)
+
+```python
+# Mutable objects: list/dict/set
+a = [1, 2]
+b = a
+b.append(3)
+# a == [1, 2, 3] too (same object)
+
+# Make a shallow copy
+b = a.copy()         # lists/dicts
+b = list(a)          # list
+b = a[:]             # list slice
+b = dict(a)          # dict
+
+# Deep copy for nested structures
+import copy
+b = copy.deepcopy(a_nested)
+```
+
+**Rule:** If you plan to modify a passed-in list/dict, consider copying first.
+
+---
+
+## 🚫 Mutable default arguments (classic footgun)
+
+```python
+def add_item(item, bucket=[]):  # BAD
+    bucket.append(item)
+    return bucket
+
+# Good pattern
+def add_item(item, bucket=None):
+    if bucket is None:
+        bucket = []
+    bucket.append(item)
+    return bucket
+```
+
+---
+
+## 🌐 Globals (when, why, and better options)
+
+* **Prefer constants at module level** in `UPPER_CASE`: configuration defaults, feature flags, version strings.
+* **Avoid `global`** for writable state. It couples code and complicates testing.
+* **Good uses of module-level names:**
+
+  * **Constants/config**: `DATA_DIR = Path("data/")`
+  * **Single, safe singletons**: compiled regex, session pool object, `logging.getLogger(__name__)`
+  * **Caches** guarded by functions (`functools.lru_cache`) instead of manual globals.
+
+**Instead of writable globals, prefer:**
+
+1. **Pass values as function parameters** (pure & testable).
+2. **Return new values** (functional style).
+3. **Use a small object** to hold state (dataclass or tiny class).
+4. **Closures** with `nonlocal` if state is truly local to a factory function.
+
+```python
+# Dataclass for state (cleaner than scattered globals)
+from dataclasses import dataclass
+
+@dataclass
+class Counter:
+    n: int = 0
+    def bump(self, k=1): self.n += k
+
+C = Counter()  # module-level object is OK if used deliberately
+```
+
+---
+
+## ✅ Safe defaults & constants
+
+```python
+from pathlib import Path
+
+APP_NAME = "filetool"            # constant
+DEFAULT_INPUT_DIR = Path("in")   # constant
+DEFAULT_OUTPUT_DIR = Path("out")
+
+def process(src: Path = DEFAULT_INPUT_DIR, dst: Path = DEFAULT_OUTPUT_DIR):
+    ...
+```
+
+* Constants can be imported elsewhere without surprises.
+* If users need to override, accept CLI args or env vars rather than mutating globals.
+
+---
+
+## 🧩 Equality vs identity
+
+```python
+a = [1, 2]; b = [1, 2]
+a == b          # True  (values equal)
+a is b          # False (different objects)
+
+x = None
+if x is None:   # identity for singletons
+    ...
+```
+
+* Use `==` for value comparison; `is` only for identity checks (`None`, `True`, `False`, sentinels).
+
+---
+
+## 🧪 Truthiness (what counts as False)
+
+* Falsey: `0`, `0.0`, `''`, `[]`, `{}`, `set()`, `None`, `False`
+
+```python
+if not items:      # empty
+    ...
+if s:              # non-empty string
+    ...
+```
+
+---
+
+## 🏷️ Type hints (clarity without noise)
+
+```python
+from typing import Iterable, Dict, Optional
+
+def normalize(rows: Iterable[str], upper: bool = False) -> list[str]:
+    ...
+def get_user(id_: int) -> Optional[dict]:
+    ...
+```
+
+* Hints help IDEs and future-you; they don’t affect runtime behavior.
+
+---
+
+## 🧰 Handy idioms (day-to-day)
+
+```python
+# Enumerate with index
+for i, row in enumerate(rows, start=1):
+    ...
+
+# Dict lookups with default
+value = mapping.get(key, "missing")
+
+# Count things
+from collections import Counter, defaultdict
+freq = Counter(words)
+bucket = defaultdict(list)
+bucket[key].append(value)
+```
+
+---
+
+## ❌ Things not to do
+
+* Don’t rely on **implicit globals**—pass arguments instead.
+* Don’t **rebind builtins** (`list = ...`, `str = ...`).
+* Don’t put **heavy work at module top-level** (runs on import).
+* Don’t use **mutable defaults** (see above).
+* Don’t depend on **object identity** (`is`) for strings/ints; use `==`.
+
+---
+
+## 🧪 Tiny practice (5 minutes)
+
+1. Write `safe_append(item, seq=None)` that avoids the mutable default trap.
+2. Make a `Config` dataclass with `in_dir`, `out_dir`, `dry_run=False`; write `run(cfg: Config)` that prints the paths.
+3. Show a bug via shared list reference, then fix it by copying (`list(a)`).
+
+If you want, I’ll grade/annotate your answers—or I can spin up Lesson 2 (Variables + Flow in a `main()` pattern) and we’ll write a real script that reads a folder and counts files by extension.
+
+
