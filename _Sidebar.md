@@ -55,7 +55,7 @@
   [[Unsupervised Learning]]<br> 
   [[Reinforcement Learning]]<br> 
   [[Generative AI]]<br> 
-  [[]]<br> 
+  [[Compare Map]]<br> 
   [[]]<br> 
   [[]]<br> 
   [[]]<br> 
