@@ -1,7 +1,6 @@
 <html>
 <body>
-<!--StartFragment--><html><head></head><body><p>Perfect — you’re asking for exactly the right thing. Most people try to “learn all of linear algebra” instead of <em>just enough to build intuition for ML, AI, and LLMs.</em></p>
-<p>Below is a <strong>focused, free, and efficient roadmap</strong> — ordered so you build <em>intuition → computation → application → mastery.</em></p>
+<!--StartFragment--><html><head></head><body>
 <hr>
 <h1>🧭 <strong>Linear Algebra for ML / AI / LLM — Study Roadmap</strong></h1>
 <hr>
