@@ -16,7 +16,7 @@
   [[Imports|Imports]]<br> 
   [[Variables|Variables]]<br> 
   [[Functions|Functions]]<br> 
-  [[Loops + Conditionals|Loops + Conditionals]]<br> 
+  [[Loops Conditionals|Loops Conditionals]]<br> 
   [[tba|tba]]<br> 
   [[tba|tba]]<br> 
   [[tba|tba]]<br> 
