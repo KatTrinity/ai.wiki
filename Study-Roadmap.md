@@ -452,4 +452,3 @@ Below is a **focused, free, and efficient roadmap** — ordered so you build *in
 
 ---
 
-Would you like me to turn this into a **structured study plan (weeks + goals + checkpoints)** — e.g., a 6-week roadmap you can actually follow and track progress through?
