@@ -11,12 +11,12 @@
 [[Common Rule of Thumb for Scripts|Guides/Common-Tasks]]<br> 
   [[Template|Template]]<br>
   [[Template 2|Template 2]]<br> 
-  [[tba|tba]]<br> 
-  [[tba|tba]]<br> 
-  [[tba|tba]]<br> 
-  [[tba|tba]]<br> 
-  [[tba|tba]]<br> 
-  [[tba|tba]]<br> 
+  [[Lesson 1: The Shape of a Python Script|Lesson 1: The Shape of a Python Script]]<br> 
+  [[Script Anatomy|Script Anatomy]]<br> 
+  [[Imports|Imports]]<br> 
+  [[Variables|Variables]]<br> 
+  [[Functions|Functions]]<br> 
+  [[Loops + Conditionals|Loops + Conditionals]]<br> 
   [[tba|tba]]<br> 
   [[tba|tba]]<br> 
   [[tba|tba]]<br> 
