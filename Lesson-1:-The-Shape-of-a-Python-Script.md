@@ -1,8 +1,6 @@
 <html>
 <body>
-<!--StartFragment--><html><head></head><body><p>Perfect. Let’s get into it — no buzzwords, no overcomplication.<br>
-By the end of this, you’ll <em>see</em> how a Python script is structured, and why it’s shaped the way it is.</p>
-<hr>
+
 <h2>🧱 Lesson 1: The Shape of a Python Script</h2>
 <p>Think of a Python file (<code inline="">.py</code>) like a <strong>stage play</strong>:</p>
 
