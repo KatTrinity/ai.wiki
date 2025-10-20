@@ -17,6 +17,8 @@
 </li>
 <li>
 <p>Why LLMs = huge matrix multiplications</p>
+[linalgebra.pdf](https://github.com/user-attachments/files/23003789/linalgebra.pdf)
+
 </li>
 </ul>
 <p><strong>Free Resource</strong></p>
