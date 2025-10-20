@@ -18,7 +18,8 @@ Pure helpers (small pure functions)
 Core classes & functions (the main logic)
 Public API (__all__, thin wrappers)
 CLI: argparse + main() that returns an exit code
-if __name__ == "__main__": raise SystemExit(main())"""
+if __name__ == "__main__": raise SystemExit(main())
+"""
 
 from __future__ import annotations
 
@@ -124,4 +125,5 @@ def main(argv: Optional[list[str]] = None) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
 
