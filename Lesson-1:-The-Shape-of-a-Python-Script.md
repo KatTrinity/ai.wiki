@@ -117,3 +117,58 @@ if __name__ == "__main__":
 </body></html><!--EndFragment-->
 </body>
 </html>
+
+<p>Why is it structured like this --> if __name__ == "__main__":</p>
+
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><p>Excellent question — this line is one of Python’s most <em>mysterious-looking</em> ones, but once you understand the “why,” it suddenly makes perfect sense.</p>
+<p>Let’s decode it slowly.</p>
+<hr>
+<h2>🧠 What’s Going On</h2>
+<p>When Python runs a file, it sets a hidden variable called <code inline="">__name__</code>.<br>
+That variable tells Python <strong>how</strong> the file is being used.</p>
+<p>There are only two cases that matter:</p>
+
+How you run the file | What __name__ becomes | What it means
+-- | -- | --
+You run it directly (e.g. python myscript.py) | "__main__" | This file is the entry point — the main show
+You import it from another file | "the module’s name" (e.g. "myscript") | It’s being used as a library, not run
+
+
+<p>Python checks:</p>
+<pre><code class="language-python">if __name__ == "__main__":
+</code></pre>
+<p>and only runs that code if the file is executed directly — not imported.</p>
+<hr>
+<h2>🔒 TL;DR Mental Model</h2>
+<ul>
+<li>
+<p>Think of <code inline="">__name__</code> as a <strong>name tag</strong> that Python gives every file.</p>
+</li>
+<li>
+<p>When you <em>run</em> the file: the tag says <code inline="">"__main__"</code>.</p>
+</li>
+<li>
+<p>When you <em>import</em> it: the tag says <code inline="">"helper"</code>, <code inline="">"utils"</code>, etc.</p>
+</li>
+<li>
+<p>The guard line is the <strong>bouncer at the door</strong> — it only lets main actions run when the file is the “main event.”</p>
+</li>
+</ul>
+<hr>
+<h3>🎯 Why It Matters</h3>
+<p>It lets your file act like <em>two things at once</em>:</p>
+<ol>
+<li>
+<p>A <strong>standalone script</strong> (you can run it directly).</p>
+</li>
+<li>
+<p>A <strong>reusable module</strong> (other scripts can import its functions safely).</p>
+</li>
+</ol>
+<p>That’s why every professional Python script you’ll ever see uses it.</p>
+<hr>
+<p>Would you like me to show you a quick <strong>before/after example</strong> — one file with and without the guard so you can see exactly how the output differs?</p></body></html><!--EndFragment-->
+</body>
+</html>
