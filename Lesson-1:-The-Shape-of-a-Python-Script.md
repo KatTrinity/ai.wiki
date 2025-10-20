@@ -170,3 +170,92 @@ You import it from another file | "the module’s name" (e.g. "myscript") | It�
 <p>Would you like me to show you a quick <strong>before/after example</strong> — one file with and without the guard so you can see exactly how the output differs?</p></body></html><!--EndFragment-->
 </body>
 </html>
+
+<html>
+<body>
+
+<p>We’ll use two files just like real projects do:</p>
+<hr>
+<h2>🧩 Example 1: <em>Without</em> the Guard</h2>
+<p><strong><code inline="">helper.py</code></strong></p>
+<pre><code class="language-python">print("Helper loaded!")  # This runs immediately
+
+def greet(name):
+    print(f"Hello, {name}!")
+</code></pre>
+<p><strong><code inline="">main.py</code></strong></p>
+<pre><code class="language-python">import helper
+
+print("Main running...")
+helper.greet("Calitryx")
+</code></pre>
+<h3>Run it:</h3>
+<pre><code class="language-bash">python main.py
+</code></pre>
+<h3>Output:</h3>
+<pre><code>Helper loaded!
+Main running...
+Hello, Calitryx!
+</code></pre>
+<hr>
+<h3>❗ What Happened</h3>
+<p>When you imported <code inline="">helper</code>, Python executed <em>everything</em> in it — including the top-level <code inline="">print("Helper loaded!")</code>.</p>
+<p>That means just <strong>importing</strong> the module already did something.<br>
+Not always what you want — especially in larger systems.</p>
+<hr>
+<h2>🧩 Example 2: <em>With</em> the Guard</h2>
+<p><strong><code inline="">helper.py</code></strong></p>
+<pre><code class="language-python">def greet(name):
+    print(f"Hello, {name}!")
+
+if __name__ == "__main__":
+    print("Helper running directly!")
+    greet("Cali")
+</code></pre>
+<p><strong><code inline="">main.py</code></strong></p>
+<pre><code class="language-python">import helper
+
+print("Main running...")
+helper.greet("Calitryx")
+</code></pre>
+<hr>
+<h3>Run it:</h3>
+<pre><code class="language-bash">python main.py
+</code></pre>
+<h3>Output:</h3>
+<pre><code>Main running...
+Hello, Calitryx!
+</code></pre>
+<p>Now if you run the helper file <em>directly</em>:</p>
+<pre><code class="language-bash">python helper.py
+</code></pre>
+<p>You’ll get:</p>
+<pre><code>Helper running directly!
+Hello, Cali!
+</code></pre>
+<hr>
+<h3>🧠 Pattern Takeaway</h3>
+
+Situation | __name__ value | Code under guard runs? | Result
+-- | -- | -- | --
+Run file directly | "__main__" | ✅ Yes | Runs script
+Import file | "helper" | ❌ No | Only functions load
+
+
+<hr>
+<h3>🔧 Why This Matters for You</h3>
+<p>Once your scripts grow (like the file normalizer or folder walker you mentioned), you’ll want to:</p>
+<ul>
+<li>
+<p>define your logic in functions,</p>
+</li>
+<li>
+<p>and protect your <em>run section</em> with this guard.</p>
+</li>
+</ul>
+<p>That way you can later import your script into other tools (like your AI pipeline) without it executing automatically.</p>
+<hr>
+<p>Would you like the <strong>next step</strong> to show how to combine this guard with a proper <code inline="">main()</code> function (the next layer of structure)?<br>
+That’s a natural bridge to Lesson 2: variables and flow.</p></body></html><!--EndFragment-->
+</body>
+</html>
