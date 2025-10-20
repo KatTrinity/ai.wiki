@@ -404,3 +404,221 @@ mytool/
 
 If you want, we can set up a tiny two-file project next (entrypoint + helpers) so you can feel the difference in practice.
 
+Great question. `__init__.py` is the file that turns a folder into a **package** (i.e., something you can `import`). Think of it as the package’s “front desk.”
+
+### What it does (in practice)
+
+* **Marks a directory as a package** so you can write `import mypkg` (classic behavior).
+* **Runs when the package is imported** → good place for light setup.
+* **Controls the public API** you expose from the package.
+
+### Typical things you put inside
+
+```python
+# mypkg/__init__.py
+
+# 1) Package version (handy for logging/CLI)
+__version__ = "0.1.0"
+
+# 2) Re-export key functions/classes so users can do:
+#    from mypkg import useful_fn
+from .core import useful_fn, Processor
+
+# 3) Optional: define what `from mypkg import *` exposes
+__all__ = ["useful_fn", "Processor", "__version__"]
+```
+
+### When you need it vs. when you don’t
+
+* **Needed** if you want to run code on import or curate the API (re-exports, `__version__`, etc.).
+* **Optional** in modern Python: folders can be packages **without** `__init__.py` (implicit/namespace packages, Python 3.3+).
+  Use this when you just want the folder to be importable and don’t need init code.
+
+### Do / Don’t
+
+**Do**
+
+* Keep it **lightweight** (imports, constants, re-exports).
+* Treat it as the package’s **public face** (what users import).
+
+**Don’t**
+
+* Put heavy logic, I/O, or side effects here (slow imports hurt everyone).
+* Create circular imports by eagerly importing everything; re-export only what’s needed.
+
+### Tiny package shape
+
+```
+mypkg/
+├─ __init__.py        # public API, version, light glue
+├─ core.py            # real logic
+└─ utils.py           # helpers
+```
+
+Now importing feels clean:
+
+```python
+from mypkg import useful_fn, __version__
+```
+
+If you want, next I can show how `__init__.py` + `__main__.py` work together so `python -m mypkg` runs your tool while still offering a tidy import API.
+Awesome — here’s a tiny, concrete example showing how `__init__.py` (public API) and `__main__.py` (runnable entrypoint) work together.
+
+---
+
+# 📦 Package layout
+
+```
+mytool/
+├─ __init__.py      # public API (what users import)
+├─ __main__.py      # entrypoint for: python -m mytool
+├─ core.py          # real logic lives here
+└─ utils.py         # helpers
+```
+
+---
+
+## `core.py` — real logic
+
+```python
+# mytool/core.py
+from .utils import normalize
+
+def count_words(text: str) -> int:
+    return len(normalize(text).split())
+```
+
+## `utils.py` — helpers
+
+```python
+# mytool/utils.py
+def normalize(s: str) -> str:
+    return " ".join(s.strip().split())
+```
+
+## `__init__.py` — package “front desk”
+
+```python
+# mytool/__init__.py
+__version__ = "0.1.0"
+
+# Re-export so users can import from the top-level:
+from .core import count_words
+
+__all__ = ["count_words", "__version__"]
+```
+
+Now people can do:
+
+```python
+from mytool import count_words, __version__
+```
+
+## `__main__.py` — runnable CLI
+
+```python
+# mytool/__main__.py
+import sys
+import argparse
+from . import __version__
+from .core import count_words
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(prog="mytool", description="Word counter")
+    parser.add_argument("text", nargs="*", help="Text to count")
+    args = parser.parse_args(argv)
+
+    text = " ".join(args.text) if args.text else sys.stdin.read()
+    print(count_words(text))
+    return 0
+
+if __name__ == "__main__":
+    sys.exit(main())
+```
+
+---
+
+## How to run it
+
+### 1) As a module (preferred for packages)
+
+From the parent folder (the one **containing** `mytool/`):
+
+```bash
+python -m mytool "Hello   world!"
+```
+
+Output:
+
+```
+2
+```
+
+Pipe input works too:
+
+```bash
+echo "Cali makes scythes" | python -m mytool
+```
+
+Output:
+
+```
+3
+```
+
+### 2) As a library (import the API)
+
+```python
+>>> from mytool import count_words, __version__
+>>> __version__
+'0.1.0'
+>>> count_words("  Amerack   speaks  in edges ")
+4
+```
+
+---
+
+## Why this split is great
+
+* `__init__.py` gives you a **clean import surface** (`from mytool import count_words`).
+* `__main__.py` gives you a **clean entrypoint** (`python -m mytool`).
+* `core.py` & `utils.py` keep logic **testable and side-effect-free**.
+
+---
+
+## Tiny practice (your turn)
+
+* Change `count_words` to return a dict like `{"words": N, "chars": M}` and have `__main__.py` print both.
+* Add `--json` to print a JSON object instead of plain text when requested.
+
+If you want, I can turn that into a step-by-step exercise next and we’ll build it together.
+
+Short answer: **it can be empty**—and sometimes you don’t even need the file at all.
+
+### What’s valid
+
+* **Empty `__init__.py`** ✅
+  Turns the folder into a classic package and runs no code on import.
+
+* **No `__init__.py`** (Python 3.3+) ✅
+  That’s a *namespace package*. The folder is still importable if it’s on the path. Useful when one logical package is spread across multiple directories. Many simple projects still include `__init__.py` for clarity.
+
+### When to put *something* in it
+
+* You want a **version string**: `__version__ = "0.1.0"`.
+* You want to **re-export** a clean API:
+
+  ```python
+  from .core import count_words
+  __all__ = ["count_words", "__version__"]
+  ```
+* You need very **light setup** on import (avoid heavy I/O or side effects).
+
+### Practical rule of thumb
+
+* **Small/solo project:** add an (initially) **empty `__init__.py`** for clarity.
+* **Monorepo/shared package spread across dirs:** consider **no file** (namespace package).
+* Only add code later when you *actually* need it.
+
+If you want, I can glance at your planned folder layout and tell you whether to keep it empty, omit it, or put a tiny public API in there.
+
