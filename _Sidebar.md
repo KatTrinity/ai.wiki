@@ -38,7 +38,7 @@
 </details>
 
 <details><summary>Linear Algebra</summary>
-  [[Road Map]]<br> 
+  [[Study Roadmap]]<br> 
   [[topic ]]<br> 
   [[topic ]]<br> 
   [[topic ]]<br> 
