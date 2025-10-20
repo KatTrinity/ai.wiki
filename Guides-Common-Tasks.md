@@ -1,6 +1,6 @@
-# ===================================================== 
+# ==========================
 # Loops: which style when?
-# ===================================================== 
+# ==========================
 
 **Use `for`** for finite iterations over a sequence/iterator (lists, dicts, DB rows).
 
@@ -42,9 +42,9 @@ total = sum(x.size for x in files if x.ready)
 **When to vectorize** (NumPy/pandas): when you’re crunching large numeric/tabular data and can express the op as columnar math—huge speedups, less Python looping.
 
 ---
-# ===================================================== 
+# ==========================
 # Functions vs helpers vs methods
-# ===================================================== 
+# ==========================
 
 **Start with small functions.** A function is the default unit of work.
 
@@ -68,9 +68,9 @@ When to extract a helper:
 
 Here’s a tight, practical cheat-sheet you can tape above your monitor.
 
-# ===================================================== 
+# ==========================
 # Functions (Python)
-# ===================================================== 
+# ==========================
 
 * **One job, one level of abstraction.** If you can summarize it in a short verb phrase (“load chunks,” “rrf_blend”), it’s likely cohesive.
 * **Aim small.** ~5–30 lines. If it grows past ~40 or has 3+ nested blocks, extract helpers.
@@ -149,9 +149,9 @@ Here’s a tight, practical cheat-sheet you can tape above your monitor.
 * It reduces nesting/branches in the caller. ✅
 
 ---
-# ===================================================== 
+# ==========================
 # When to use a class
-# ===================================================== 
+# ==========================
 
 Use a **class** when you need *state + behavior* that travel together.
 
@@ -172,9 +172,9 @@ Patterns you’ll actually use:
 Prefer **composition** over inheritance. If you think you need inheritance, try a protocol (typing) or a passed-in function/strategy first.
 
 ---
-# ===================================================== 
+# ==========================
 # When to use a `@dataclass`
-# ===================================================== 
+# ==========================
 
 Use a **dataclass** for “just data” records with optional light behavior.
 
@@ -212,9 +212,9 @@ class EmbeddingSpec:
 * Catch narrowly; prefer *let it crash* during development.
 
 ---
-# ===================================================== 
+# ==========================
 # Tiny decision cheatsheet
-# ===================================================== 
+# ==========================
 
 * **Am I transforming a sequence into another?**
   → Comprehension/generator.
@@ -239,9 +239,9 @@ class EmbeddingSpec:
 
 ---
 ---
-# ===================================================== 
+# ==========================
 # Quick style nudges
-# ===================================================== 
+# ========================== 
 
 * Prefer `Path` and explicit encodings.
 * Make I/O thin; keep core logic pure.
@@ -249,9 +249,9 @@ class EmbeddingSpec:
 * Keep methods small; if a method grows, extract a helper.
 * Log at the edges; keep pure functions log-free.
 
-# ===================================================== 
+# ==========================
 # Python containers—what to pick and why.
-# ===================================================== 
+# ==========================
 
 # Quick decision table
 
