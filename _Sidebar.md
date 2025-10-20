@@ -52,9 +52,14 @@
 <details><summary>ML/LLM/AI</summary>
   [[What is Machine Learning]]<br> 
   [[Supervised Learning]]<br> 
- [[Supervised Learning]]<br> 
- [[Supervised Learning]]<br> 
-  [[Contributing|Project/Contributing]]<br> 
+  [[Unsupervised Learning]]<br> 
+  [[Reinforcement Learning]]<br> 
+  [[Generative AI]]<br> 
+  [[]]<br> 
+  [[]]<br> 
+  [[]]<br> 
+  [[]]<br> 
+  [[]]<br> 
 </details>
 
 <details><summary>Project 3</summary>
