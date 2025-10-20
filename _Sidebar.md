@@ -15,15 +15,15 @@
 
 <details><summary>Scripts</summary>
   [[tba|tba]]<br> 
-  [[]]<br> 
-  [[]]<br> 
-  [[]]<br> 
-  [[]]<br> 
-  [[]]<br> 
-  [[]]<br> 
-  [[]]<br> 
-  [[]]<br> 
-  [[]]<br> 
+  [[tba|tba]]<br>
+  [[tba|tba]]<br>
+  [[tba|tba]]<br>
+  [[tba|tba]]<br>
+  [[tba|tba]]<br>
+  [[tba|tba]]<br>
+  [[tba|tba]]<br>
+  [[tba|tba]]<br>
+  [[tba|tba]]<br>
 </details>
 
 <details><summary>Architecture</summary>
@@ -32,21 +32,23 @@
   [[Config Options|Reference/Config]]<br> 
 </details>
 
-<details><summary>Architecture</summary>
-  [[System Diagram|Architecture/System-Diagram]]<br> 
-  [[Data Model|Architecture/Data-Model]]<br> 
+<details><summary>Topic</summary>
+  [[tba|tba]]<br>
+  [[tba|tba]]<br>
+  [[tba|tba]]<br>
+  [[tba|tba]]<br>
 </details>
 
 <details><summary>Linear Algebra</summary>
   [[Study Roadmap]]<br> 
-  [[topic ]]<br> 
-  [[topic ]]<br> 
-  [[topic ]]<br> 
-  [[topic ]]<br> 
-  [[topic ]]<br> 
-  [[topic ]]<br> 
-  [[topic ]]<br> 
-  [[topic ]]<br> 
+  [[tba|tba]]<br> 
+  [[tba|tba]]<br>
+  [[tba|tba]]<br>
+  [[tba|tba]]<br>
+  [[tba|tba]]<br>
+  [[tba|tba]]<br>
+  [[tba|tba]]<br> 
+  [[tba|tba]]<br>
 </details>
 
 <details><summary>ML/LLM/AI</summary>
