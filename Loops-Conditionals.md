@@ -1,9 +1,10 @@
 <html>
 <body>
-
+<!--StartFragment--><html><head></head><body><p>Perfect 👏 — loops and conditionals are the <em>muscles</em> of any script.<br>
+If variables are the “nerves,” loops and conditionals are what make your program actually move and make decisions.</p>
 <p>Let’s build this from the ground up — patterns first, then examples, then when to use which.</p>
 <hr>
-<h1>🧠 Loops &amp; Conditionals</h1>
+<h1>🧠 Lesson 3: Loops &amp; Conditionals</h1>
 <p><em>(a.k.a. “How to repeat things and make choices.”)</em></p>
 <hr>
 <h2>⚙️ The Mental Model</h2>
