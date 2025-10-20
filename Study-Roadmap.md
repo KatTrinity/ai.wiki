@@ -1,6 +1,8 @@
 <html>
 <body>
-<!--StartFragment--><html><head></head><body><p>
+<!--StartFragment--><html><head></head><body><p>Perfect — you’re asking for exactly the right thing. Most people try to “learn all of linear algebra” instead of <em>just enough to build intuition for ML, AI, and LLMs.</em></p>
+<p>Below is a <strong>focused, free, and efficient roadmap</strong> — ordered so you build <em>intuition → computation → application → mastery.</em></p>
+<hr>
 <h1>🧭 <strong>Linear Algebra for ML / AI / LLM — Study Roadmap</strong></h1>
 <hr>
 <h2><strong>Stage 0 — The Why</strong></h2>
@@ -19,6 +21,16 @@
 <p>Why LLMs = huge matrix multiplications</p>
 </li>
 </ul>
+<p><strong>Free Resource</strong></p>
+<ul>
+<li>
+<p>📘 <a href="https://www.youtube.com/watch?v=fNk_zzaMoSs">StatQuest: What is Linear Algebra? (YouTube)</a></p>
+</li>
+<li>
+<p>📗 <a href="https://www.youtube.com/playlist?list=PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr">3Blue1Brown – <em>Essence of Linear Algebra</em> playlist</a> → <em>Watch 1–6 first.</em></p>
+</li>
+</ul>
+<hr>
 <h2><strong>Stage 1 — The Foundations (Intuition First)</strong></h2>
 <blockquote>
 <p>Goal: Build a mental picture of vectors, matrices, and transformations.</p>
@@ -36,7 +48,20 @@
 </li>
 <li>
 <p>Dot product, norms, angles, projections</p>
-
+</li>
+</ul>
+<p><strong>Resources</strong></p>
+<ul>
+<li>
+<p>🎥 3Blue1Brown <em>Essence of Linear Algebra</em> videos 1–9</p>
+</li>
+<li>
+<p>🧮 <a href="https://www.khanacademy.org/math/linear-algebra/vectors-and-spaces">Khan Academy: Vectors and spaces</a></p>
+</li>
+<li>
+<p>🧩 Interactive practice: <a href="https://brilliant.org/courses/linear-algebra-foundations/">Linear Algebra – Brilliant.org</a> (free trial section)</p>
+</li>
+</ul>
 <p><strong>Mini Projects</strong></p>
 <ul>
 <li>
