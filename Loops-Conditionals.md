@@ -3,7 +3,7 @@
 
 <p>Let’s build this from the ground up — patterns first, then examples, then when to use which.</p>
 <hr>
-<h1>🧠 Lesson 3: Loops &amp; Conditionals</h1>
+<h1>🧠 Loops &amp; Conditionals</h1>
 <p><em>(a.k.a. “How to repeat things and make choices.”)</em></p>
 <hr>
 <h2>⚙️ The Mental Model</h2>
