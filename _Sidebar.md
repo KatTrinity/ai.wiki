@@ -7,7 +7,7 @@
   [[tba|tba]]<br>  
 </details>
 
-<details><summary>User Guide</summary>
+<details><summary>Python</summary>
 [[Common Rule of Thumb for Scripts|Guides/Common-Tasks]]<br> 
   [[tba|tba]]<br>
   [[tba|tba]]<br> 
@@ -41,14 +41,14 @@
 
 <details><summary>Linear Algebra</summary>
   [[Study Roadmap]]<br> 
-  [[tba|tba]]<br> 
-  [[tba|tba]]<br>
-  [[tba|tba]]<br>
-  [[tba|tba]]<br>
-  [[tba|tba]]<br>
-  [[tba|tba]]<br>
-  [[tba|tba]]<br> 
-  [[tba|tba]]<br>
+  [[Core|Core]]<br> 
+  [[Stage 0 — The Why|Stage 0 — The Why]]<br>
+  [[Stage 1 — The Foundations|Stage 1 — The Foundations]]<br>
+  [[Stage 2 — Core Computation Skills|Stage 2 — Core Computation Skills]]<br>
+  [[Stage 3 — Machine Learning Applications|Stage 3 — Machine Learning Applications]]<br>
+  [[Stage 4 — AI / Deep Learning / LLM Applications|Stage 4 — AI / Deep Learning / LLM Applications]]<br>
+  [[Stage 5 — Mastery & Geometry Thinking|Stage 5 — Mastery & Geometry Thinking]]<br> 
+  [[Stage 6 — Integrate with Python Practice|Stage 6 — Integrate with Python Practice]]<br>
 </details>
 
 <details><summary>ML/LLM/AI</summary>
@@ -78,7 +78,7 @@
   [[tba|tba]]<br>
 </details>
 
-<details><summary>Project 3</summary>
+<details><summary>tba</summary>
   [[tba|tba]]<br>
   [[tba|tba]]<br>
   [[tba|tba]]<br>
