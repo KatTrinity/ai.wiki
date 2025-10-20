@@ -69,6 +69,10 @@
 </details>
 
 <details><summary>Articles + Summary</summary>
+  [[Data Smells|Data Smells]]<br>
+  [[Clever Hans Effect|Clever Hans Effect]]<br>
+  [[tba|tba]]<br>
+  [[tba|tba]]<br>
   [[tba|tba]]<br>
   [[tba|tba]]<br>
   [[tba|tba]]<br>
