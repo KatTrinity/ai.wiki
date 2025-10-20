@@ -28,6 +28,3 @@ Generative AI | Learns data distributions and relationships, then generates new 
 </li>
 </ul>
 <hr>
-<p>Would you like me to follow this up with a <strong>visual chart (flow-style diagram)</strong> showing how each type fits into the overall ML ecosystem (data → learning → output)?</p></body></html><!--EndFragment-->
-</body>
-</html>
