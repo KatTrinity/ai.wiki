@@ -49,9 +49,11 @@
   [[topic ]]<br> 
 </details>
 
-<details><summary>Project 2</summary>
-  [[Roadmap|Project/Roadmap]]<br> 
-  [[Changelog|Project/Changelog]]<br> 
+<details><summary>ML/LLM/AI</summary>
+  [[What is Machine Learning]]<br> 
+  [[Supervised Learning]]<br> 
+ [[Supervised Learning]]<br> 
+ [[Supervised Learning]]<br> 
   [[Contributing|Project/Contributing]]<br> 
 </details>
 
