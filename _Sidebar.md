@@ -9,8 +9,8 @@
 
 <details><summary>Python</summary>
 [[Common Rule of Thumb for Scripts|Guides/Common-Tasks]]<br> 
-  [[tba|tba]]<br>
-  [[tba|tba]]<br> 
+  [[Template|Template]]<br>
+  [[Template 2|Template 2]]<br> 
 </details>
 
 <details><summary>Scripts</summary>
