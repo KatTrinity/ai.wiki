@@ -68,6 +68,30 @@
   [[tba|tba]]<br>
 </details>
 
+<details><summary>Articles + Summary</summary>
+  [[tba|tba]]<br>
+  [[tba|tba]]<br>
+  [[tba|tba]]<br>
+</details>
+
+<details><summary>Project 3</summary>
+  [[tba|tba]]<br>
+  [[tba|tba]]<br>
+  [[tba|tba]]<br>
+</details>
+
+<details><summary>Project 3</summary>
+  [[tba|tba]]<br>
+  [[tba|tba]]<br>
+  [[tba|tba]]<br>
+</details>
+
+<details><summary>Project 3</summary>
+  [[tba|tba]]<br>
+  [[tba|tba]]<br>
+  [[tba|tba]]<br>
+</details>
+
 <details><summary>Project 3</summary>
   [[tba|tba]]<br>
   [[tba|tba]]<br>
