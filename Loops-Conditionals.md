@@ -162,10 +162,9 @@ from pathlib import Path
 for path in Path("input").glob("*.txt"):
     print("Found:", path.name)
 
-🧠 When to use which loop
 <html>
 <body>
-<!--StartFragment--><div class="_tableContainer_1rjym_1"><div tabindex="-1" class="group _tableWrapper_1rjym_13 flex w-fit flex-col-reverse">
+<!--StartFragment--><html><head></head><body>
 Task | Use
 -- | --
 You know the collection (list, dict, file lines) | for
@@ -173,6 +172,10 @@ You don’t know how long it’ll take (until condition) | while
 You just need to repeat N times | for _ in range(N)
 You’re scanning until something found | for + break
 You’re waiting for state to change | while
+
+</body></html><!--EndFragment-->
+</body>
+</html>
 
 </div></div>
 <hr data-start="3642" data-end="3645">
