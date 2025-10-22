@@ -1,7 +1,7 @@
 <html>
 <body>
 
-<h2>🧱 Lesson 1: The Shape of a Python Script</h2>
+<h2>🧱The Shape of a Python Script</h2>
 <p>Think of a Python file (<code inline="">.py</code>) like a <strong>stage play</strong>:</p>
 
 Part | What It Is | Analogy | Example
