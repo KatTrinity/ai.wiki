@@ -11,7 +11,7 @@
 [[Common Rule of Thumb for Scripts|Guides/Common-Tasks]]<br> 
   [[Template|Template]]<br>
   [[Template 2|Template 2]]<br> 
-  [[Lesson 1: The Shape of a Python Script|Lesson 1: The Shape of a Python Script]]<br> 
+  [[The Shape of a Python Script|The Shape of a Python Script]]<br> 
   [[Script Anatomy|Script Anatomy]]<br> 
   [[Imports|Imports]]<br> 
   [[Variables|Variables]]<br> 
