@@ -19,7 +19,7 @@
   [[Loops Conditionals|Loops Conditionals]]<br> 
   [[Common Libraries|Common Libraries]]<br> 
   [[ML Libraries| ML Libraries]]<br> 
-  [[tba|tba]]<br> 
+  [[Scope|Scope]]<br> 
   [[tba|tba]]<br> 
   [[tba|tba]]<br> 
 </details>
