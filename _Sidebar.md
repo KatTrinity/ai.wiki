@@ -17,8 +17,8 @@
   [[Variables|Variables]]<br> 
   [[Functions|Functions]]<br> 
   [[Loops Conditionals|Loops Conditionals]]<br> 
-  [[Libraries|Libraries]]<br> 
-  [[tba|tba]]<br> 
+  [[Common Libraries|Common Libraries]]<br> 
+  [[ML Libraries| ML Libraries]]<br> 
   [[tba|tba]]<br> 
   [[tba|tba]]<br> 
   [[tba|tba]]<br> 
