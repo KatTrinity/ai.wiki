@@ -1,10 +1,11 @@
 <html>
 <body>
-<!--StartFragment--><html><head></head><body><p>Here’s the full lesson reformatted cleanly as a <strong>Markdown cheat sheet</strong>, ready to drop into a wiki, repo, or study notes file:</p>
+<!--StartFragment--><html><head></head><body><p>Got it ✅ — here’s your <strong>GitHub-Wiki-safe version</strong> of the <em>Functions</em> lesson, formatted in that “YAML-style” layout with section dividers, headers, and clean code fences that won’t break.<br>
+You can copy-paste this whole thing directly into your wiki.</p>
 <hr>
-<h1>🧩 <strong>Lesson: Functions — Tiny Machines for Reuse</strong></h1>
+<h1>🧩 Lesson: Functions — Tiny Machines for Reuse</h1>
 <hr>
-<h2>🧠 The Mental Model</h2>
+<h3>🧠 1. The Mental Model</h3>
 <p>Think of a <strong>function</strong> as a <strong>small machine</strong>:</p>
 <ul>
 <li>
@@ -17,40 +18,40 @@
 <p>And optionally <strong>gives something back</strong> (the <em>return value</em>).</p>
 </li>
 </ul>
-<p>A function helps you:</p>
+<p><strong>Functions help you:</strong></p>
 <ul>
 <li>
-<p><strong>Avoid repeating yourself</strong> (write once, use many times)</p>
+<p>Avoid repeating yourself</p>
 </li>
 <li>
-<p><strong>Organize logic</strong> (group related steps)</p>
+<p>Organize logic</p>
 </li>
 <li>
-<p><strong>Hide complexity</strong> (black box behavior)</p>
+<p>Hide complexity</p>
 </li>
 <li>
-<p><strong>Test easier</strong> (input → output = predictable)</p>
+<p>Test easier (predictable input → output)</p>
 </li>
 </ul>
 <hr>
-<h2>⚙️ Basic Structure</h2>
-<pre><code class="language-python">def function_name(parameters):
+<h3>⚙️ 2. Basic Structure</h3>
+<pre><code>def function_name(parameters):
     """Docstring: short description of what it does."""
     # Do some work
     return result
 </code></pre>
-<p><strong>Example:</strong></p>
-<pre><code class="language-python">def greet(name):
+<p><strong>Example</strong></p>
+<pre><code>def greet(name):
     """Say hello to someone."""
     message = f"Hello, {name}!"
     return message
 </code></pre>
-<p><strong>Usage:</strong></p>
-<pre><code class="language-python">print(greet("Cali"))
+<p><strong>Usage</strong></p>
+<pre><code>print(greet("Cali"))
 # Output: Hello, Cali!
 </code></pre>
 <hr>
-<h2>🧱 Parts of a Function</h2>
+<h3>🧱 3. Parts of a Function</h3>
 
 Part | What It Does | Example
 -- | -- | --
@@ -61,7 +62,7 @@ name | what you call it | greet
 body | the code inside | message = f"Hello, {name}!"
 return | sends a value back | return message
 
-🧠 Why Functions Matter
+### 🧠 4. Why Functions Matter
 
 Without functions:
 
@@ -80,89 +81,157 @@ for person in ["Cali", "Kaelen", "Lyra"]:
 
 
 Now it’s reusable, clean, and changeable in one spot.
+
 <html>
 <body>
-<!--StartFragment--><hr data-start="1752" data-end="1755">
-<h2 data-start="1757" data-end="1786">🧩 Parameters vs Arguments</h2>
-
-</div></div>
-<blockquote data-start="2003" data-end="2065">
-<p data-start="2005" data-end="2065">You define with <strong data-start="2021" data-end="2035">parameters</strong>, and call with <strong data-start="2051" data-end="2064">arguments</strong>.</p>
-</blockquote>
-<!--EndFragment-->
-</body>
-</html>
-
-<!--StartFragment--><div class="_tableContainer_1rjym_1"><div tabindex="-1" class="group _tableWrapper_1rjym_13 flex w-fit flex-col-reverse">
-<🧩 Parameters vs Arguments>
+<!--StartFragment--><h3 data-start="1763" data-end="1796">🧩 5. Parameters vs Arguments</h3>
+<div class="_tableContainer_1rjym_1"><div tabindex="-1" class="group _tableWrapper_1rjym_13 flex w-fit flex-col-reverse">
 Term | Meaning | Example
 -- | -- | --
 Parameter | variable name in the function definition | def greet(name):
 Argument | actual value you pass when calling | greet("Cali")
 
 </div></div>
-<blockquote data-start="2003" data-end="2065">
-<p data-start="2005" data-end="2065">You define with <strong data-start="2021" data-end="2035">parameters</strong>, and call with <strong data-start="2051" data-end="2064">arguments</strong>.</p>
+<blockquote data-start="2012" data-end="2074">
+<p data-start="2014" data-end="2074">You define with <strong data-start="2030" data-end="2044">parameters</strong>, and call with <strong data-start="2060" data-end="2073">arguments</strong>.</p>
 </blockquote>
-<hr data-start="2067" data-end="2070">
-<h2 data-start="2072" data-end="2093">🔄 Return vs Print</h2>
-<ul data-start="2095" data-end="2224">
-<li data-start="2095" data-end="2161">
-<p data-start="2097" data-end="2161"><code data-start="2097" data-end="2106">print()</code> just shows something on screen — useful for debugging.</p>
-</li>
-<li data-start="2162" data-end="2224">
-<p data-start="2164" data-end="2224"><code data-start="2164" data-end="2172">return</code> gives data back to the caller — powerful for reuse.</p>
-</li>
-</ul>
-<pre class="overflow-visible!" data-start="2226" data-end="2310"><div class="contain-inline-size rounded-2xl relative bg-token-sidebar-surface-primary"><div class="sticky top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-bg-elevated-secondary text-token-text-secondary flex items-center gap-4 rounded-sm px-2 font-sans text-xs"></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-python"><span><span><span class="hljs-keyword">def</span></span><span> </span><span><span class="hljs-title function_">add</span></span><span>(</span><span><span class="hljs-params">a, b</span></span><span>):
-    </span><span><span class="hljs-keyword">return</span></span><span> a + b
-
-result = add(</span><span><span class="hljs-number">5</span></span><span>, </span><span><span class="hljs-number">3</span></span><span>)
-</span><span><span class="hljs-built_in">print</span></span><span>(result)  </span><span><span class="hljs-comment"># 8</span></span><span>
-</span></span></code></div></div></pre>
-<p data-start="2312" data-end="2337">If you only print inside:</p>
-<pre class="overflow-visible!" data-start="2338" data-end="2427"><div class="contain-inline-size rounded-2xl relative bg-token-sidebar-surface-primary"><div class="sticky top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-bg-elevated-secondary text-token-text-secondary flex items-center gap-4 rounded-sm px-2 font-sans text-xs"></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-python"><span><span><span class="hljs-keyword">def</span></span><span> </span><span><span class="hljs-title function_">add</span></span><span>(</span><span><span class="hljs-params">a, b</span></span><span>):
-    </span><span><span class="hljs-built_in">print</span></span><span>(a + b)
-
-x = add(</span><span><span class="hljs-number">5</span></span><span>, </span><span><span class="hljs-number">3</span></span><span>)  </span><span><span class="hljs-comment"># prints 8 but returns None</span></span><span>
-</span></span></code></div></div></pre>
-<p data-start="2428" data-end="2485"><code data-start="2428" data-end="2431">x</code> becomes <code data-start="2440" data-end="2446">None</code>, because you didn’t <em data-start="2467" data-end="2475">return</em> anything.</p>
-<hr data-start="2487" data-end="2490">
-<h2 data-start="2492" data-end="2516">🧰 Default Parameters</h2><!--EndFragment-->
+<!--EndFragment-->
 </body>
 </html>
 
+### 🔄 6. Return vs Print
+
+print() shows text — good for debugging.
+
+return sends data back — good for logic.
+
+def add(a, b):
+    return a + b
+
+result = add(5, 3)
+print(result)  # 8
+
+
+If you only print:
+
+def add(a, b):
+    print(a + b)
+
+x = add(5, 3)  # prints 8 but returns None
+
+
+x becomes None, because nothing was returned.
+
+###  🧰 7. Default Parameters
+
+Make parameters optional:
+
+def greet(name="friend"):
+    print(f"Hello, {name}!")
+
+greet("Cali")   # Hello, Cali!
+greet()         # Hello, friend!
+
+### 🧩 8. Keyword Arguments
+
+You can call functions by naming parameters:
+
+def power(base, exponent):
+    return base ** exponent
+
+print(power(2, 3))               # positional
+print(power(exponent=3, base=2)) # keyword
+
+### 🧠 9. Scope — Where Variables Live
+
+Functions create their own local scope:
+
+x = 10
+
+def show():
+    x = 5  # local
+    print("Inside:", x)
+
+show()
+print("Outside:", x)
+
+
+✅ Output
+
+Inside: 5
+Outside: 10
+
+
+Variables inside a function don’t leak out.
+Use global or nonlocal only when absolutely needed.
+Use defaults when a common case should be easy.
+
+### 🧪 10. Returning Multiple Values
+
+Return several things at once:
+
+def min_max(values):
+    return min(values), max(values)
+
+low, high = min_max([3, 8, 1, 7])
+print(low, high)  # 1 8
+
+
+Returns a tuple — Python just unpacks it.
+
+### 🧱 11. Type Hints (for clarity)
+
+Type hints help humans and IDEs:
+
+def greet(name: str) -> str:
+    return f"Hello, {name}!"
+<html>
+<body>
+<!--StartFragment--><h3 data-start="3637" data-end="3663">🚫 12. Common Pitfalls</h3>
+<div class="_tableContainer_1rjym_1"><div tabindex="-1" class="group _tableWrapper_1rjym_13 flex w-fit flex-col-reverse">
+Mistake | Why It’s a Problem | Fix
+-- | -- | --
+Printing instead of returning | Can’t reuse the result | Use return
+Forgetting return | Implicitly returns None | Explicitly return something
+Relying on globals | Hidden dependencies | Pass data via parameters
+Mutable defaults | Shared state bug | Use None pattern (param=None)
+Too many arguments | Hard to use | Use dataclasses, dicts, or named args
+
+</div></div>
+<!--EndFragment-->
+</body>
+</html>
 <hr>
-<h2>🧠 When to Write a Function</h2>
+<h3>🧠 13. When to Write a Function</h3>
 <p>Write one when you:</p>
 <ul>
 <li>
 <p>Repeat the same logic more than twice</p>
 </li>
 <li>
-<p>Need to separate <em>steps</em> of a process</p>
+<p>Need to separate steps of a process</p>
 </li>
 <li>
-<p>Want to make something testable or reusable</p>
+<p>Want testable or reusable code</p>
 </li>
 <li>
-<p>Want to give a block of code a meaningful name</p>
+<p>Want to give a block of code a clear name</p>
 </li>
 </ul>
 <hr>
-<h2>💡 Practice Ideas</h2>
+<h3>💡 14. Practice Ideas</h3>
 <ol>
 <li>
-<p><strong>Calculator:</strong> Write <code inline="">add(a, b)</code>, <code inline="">subtract(a, b)</code>, and <code inline="">multiply(a, b)</code>.</p>
+<p><strong>Calculator</strong> — Write <code inline="">add(a, b)</code>, <code inline="">subtract(a, b)</code>, and <code inline="">multiply(a, b)</code>.</p>
 </li>
 <li>
-<p><strong>Summarizer:</strong> <code inline="">summarize_list(nums)</code> → returns <code inline="">(min, max, average)</code>.</p>
+<p><strong>Summarizer</strong> — <code inline="">summarize_list(nums)</code> → returns <code inline="">(min, max, average)</code>.</p>
 </li>
 <li>
-<p><strong>File greeter:</strong> <code inline="">def greet_files(folder):</code> → prints <code inline="">"Hello, &lt;filename&gt;"</code> for each file.</p>
+<p><strong>File Greeter</strong> — <code inline="">def greet_files(folder):</code> → prints <code inline="">"Hello, &lt;filename&gt;"</code> for each file.</p>
 </li>
 <li>
-<p><strong>Smart greet:</strong> Add a parameter <code inline="">formal=False</code>:</p>
+<p><strong>Smart Greet</strong> — add <code inline="">formal=False</code>:</p>
 <ul>
 <li>
 <p>If <code inline="">True</code>: print <code inline="">"Good evening, &lt;name&gt;."</code></p>
@@ -174,53 +243,25 @@ x = add(</span><span><span class="hljs-number">5</span></span><span>, </span><sp
 </li>
 </ol>
 <hr>
-<p>Would you like me to make a <strong>follow-up Markdown page</strong> on how functions work <em>together</em> (e.g. <code inline="">main()</code> calling helpers, arguments flowing between them, and organizing code across files)?</p></body></html><!--EndFragment-->
+<h3>✅ GitHub Wiki Tips</h3>
+<ul>
+<li>
+<p>Use three backticks ````` (no language tag).</p>
+</li>
+<li>
+<p>Leave one blank line before and after every code block.</p>
+</li>
+<li>
+<p>Keep each code block under ~50 lines.</p>
+</li>
+<li>
+<p>Re-type any stray quotes or pipes (<code inline="">|</code>) if formatting stops.</p>
+</li>
+<li>
+<p>Paste in <strong>plain text</strong> mode to remove invisible characters.</p>
+</li>
+</ul>
+<hr>
+<p>Would you like me to format your <strong>Loops &amp; Conditionals</strong> lesson the same way next so all your GitHub Wiki pages match?</p></body></html><!--EndFragment-->
 </body>
 </html>
-
-
----
-
-### 3. **Invisible characters (copied from rich text)**
-If you copied from ChatGPT or another editor, there might be **non-breaking spaces** or **invisible unicode characters** around the backticks or pipes (`|`).  
-GitHub silently stops rendering when it hits one.
-
-✅ **Fix:**  
-Open the file in a plain-text editor (like VS Code → “Reopen with Encoding → UTF-8”)  
-and retype the backticks and any strange spaces around tables or code fences.
-
----
-
-### 4. **Table formatting errors**
-GitHub Wikis reject tables if there’s a missing pipe `|` or uneven column count.
-
-✅ **Fix:**  
-Make sure every row in the function parts or pitfalls tables has the same number of columns.
-
----
-
-### 5. **File size / hidden cut-off**
-Very rarely, long wiki edits time out or truncate if you paste a huge chunk directly in the browser editor.
-
-✅ **Fix:**  
-Try editing via **GitHub Desktop** or clone your wiki locally,  
-then paste and commit through your editor.
-
----
-
-## 🧰 Quick Diagnostic
-To find the issue fast:
-1. Copy everything into [dillinger.io](https://dillinger.io/) or VS Code Markdown preview.  
-   → See where the preview *stops rendering*.  
-2. The last good section before the break = where a code fence or table is malformed.
-
----
-
-## ⚙️ Easiest Fix for GitHub Wiki
-If you just want a “works every time” version:
-- Replace all ```python with ``` (no language hint).  
-- Leave one blank line between every code block.  
-- Keep each code block under ~50 lines.  
-
-So it would look like this:
-```markdown
