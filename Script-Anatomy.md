@@ -1,20 +1,26 @@
-<html>
-<body>
-<h2>🧱 Lesson 1: The Shape of a Python Script</h2>
-<p>Think of a Python file (<code inline="">.py</code>) like a <strong>stage play</strong>:</p>
+Perfect. Let’s get into it — no buzzwords, no overcomplication.
+By the end of this, you’ll *see* how a Python script is structured, and why it’s shaped the way it is.
 
-Part | What It Is | Analogy | Example
--- | -- | -- | --
-Imports | Bring tools and helpers from other places | Backstage crew bringing props | import os
-Constants / Config | Define global settings or defaults | The stage setup before the play starts | LOG_FILE = "app.log"
-Functions / Classes | Reusable blocks of behavior | Rehearsed scenes that can play any time | def say_hello(name): ...
-Main Code | The live action — what happens when you run it | The actual performance | say_hello("Cali")
-Guard Block | Keeps the “show” from starting accidentally | Curtain that opens only when you say “Go” | if __name__ == "__main__":
+---
 
+## 🧱 Lesson 1: The Shape of a Python Script
 
-<hr>
-<h3>🧩 1. A Minimal Example</h3>
-<pre><code class="language-python">#!/usr/bin/env python3
+Think of a Python file (`.py`) like a **stage play**:
+
+| Part                    | What It Is                                     | Analogy                                   | Example                      |
+| ----------------------- | ---------------------------------------------- | ----------------------------------------- | ---------------------------- |
+| **Imports**             | Bring tools and helpers from other places      | Backstage crew bringing props             | `import os`                  |
+| **Constants / Config**  | Define global settings or defaults             | The stage setup before the play starts    | `LOG_FILE = "app.log"`       |
+| **Functions / Classes** | Reusable blocks of behavior                    | Rehearsed scenes that can play any time   | `def say_hello(name): ...`   |
+| **Main Code**           | The live action — what happens when you run it | The actual performance                    | `say_hello("Cali")`          |
+| **Guard Block**         | Keeps the “show” from starting accidentally    | Curtain that opens only when you say “Go” | `if __name__ == "__main__":` |
+
+---
+
+### 🧩 1. A Minimal Example
+
+```python
+#!/usr/bin/env python3
 """A tiny demo script — 'The Shape of a Python Script'"""
 
 # 1. Imports (tools we need)
@@ -30,73 +36,92 @@ def say_hello(name):
 # 4. Main Code Block (only runs when called directly)
 if __name__ == "__main__":
     say_hello("Calitryx")
-</code></pre>
-<hr>
-<h3>🧠 2. The Pattern to Remember</h3>
-<h4>Step 1 — Imports up top</h4>
-<p>Python reads top to bottom.<br>
-You import libraries before using them:</p>
-<pre><code class="language-python">import os, sys
-</code></pre>
-<h4>Step 2 — Define constants and defaults</h4>
-<p>Anything you might want to change later goes here:</p>
-<pre><code class="language-python">DEBUG = True
+```
+
+---
+
+### 🧠 2. The Pattern to Remember
+
+#### Step 1 — Imports up top
+
+Python reads top to bottom.
+You import libraries before using them:
+
+```python
+import os, sys
+```
+
+#### Step 2 — Define constants and defaults
+
+Anything you might want to change later goes here:
+
+```python
+DEBUG = True
 DATA_DIR = "input_files"
-</code></pre>
-<h4>Step 3 — Define functions</h4>
-<p>They’re your “verbs.” They <em>do</em> things.</p>
-<pre><code class="language-python">def count_files(folder):
+```
+
+#### Step 3 — Define functions
+
+They’re your “verbs.” They *do* things.
+
+```python
+def count_files(folder):
     return len(os.listdir(folder))
-</code></pre>
-<h4>Step 4 — The “main” block</h4>
-<p>When you run a file, Python sets a hidden variable <code inline="">__name__ = "__main__"</code>.<br>
-If you <em>import</em> the file somewhere else, that code doesn’t run.<br>
-That’s why this pattern is used for scripts:</p>
-<pre><code class="language-python">if __name__ == "__main__":
+```
+
+#### Step 4 — The “main” block
+
+When you run a file, Python sets a hidden variable `__name__ = "__main__"`.
+If you *import* the file somewhere else, that code doesn’t run.
+That’s why this pattern is used for scripts:
+
+```python
+if __name__ == "__main__":
     main()
-</code></pre>
-<p>It protects your script from accidentally running when it’s just being imported as a helper.</p>
-<hr>
-<h3>🧭 3. Why It Matters</h3>
-<p>Once you understand this shape:</p>
-<ul>
-<li>
-<p>You can <em>read</em> any Python file and know what’s happening.</p>
-</li>
-<li>
-<p>You can <em>build</em> reusable scripts that don’t break other code.</p>
-</li>
-<li>
-<p>You can grow your script safely — add logging, CLI, file reading, etc.</p>
-</li>
-</ul>
-<hr>
-<h3>🧩 4. Tinker Task (Your Turn)</h3>
-<p>Create a small script called <code inline="">hello_script.py</code> that:</p>
-<ol>
-<li>
-<p>Imports <code inline="">os</code></p>
-</li>
-<li>
-<p>Has a constant <code inline="">GREETING = "Welcome back"</code></p>
-</li>
-<li>
-<p>Defines a function <code inline="">say_hello(name)</code> that prints <code inline="">Welcome back, &lt;name&gt;!</code></p>
-</li>
-<li>
-<p>Uses the main guard (<code inline="">if __name__ == "__main__":</code>) to run <code inline="">say_hello("Cali")</code></p>
-</li>
-</ol>
-<p>Then run it in your terminal with:</p>
-<pre><code class="language-bash">python hello_script.py
-</code></pre>
-<p>You should see:</p>
-<pre><code>Welcome back, Cali!
-</code></pre>
-<hr>
-<h3>🧾 5. Cheat-Sheet Summary</h3>
-<pre><code># Standard script layout
-import &lt;modules&gt;
+```
+
+It protects your script from accidentally running when it’s just being imported as a helper.
+
+---
+
+### 🧭 3. Why It Matters
+
+Once you understand this shape:
+
+* You can *read* any Python file and know what’s happening.
+* You can *build* reusable scripts that don’t break other code.
+* You can grow your script safely — add logging, CLI, file reading, etc.
+
+---
+
+### 🧩 4. Tinker Task (Your Turn)
+
+Create a small script called `hello_script.py` that:
+
+1. Imports `os`
+2. Has a constant `GREETING = "Welcome back"`
+3. Defines a function `say_hello(name)` that prints `Welcome back, <name>!`
+4. Uses the main guard (`if __name__ == "__main__":`) to run `say_hello("Cali")`
+
+Then run it in your terminal with:
+
+```bash
+python hello_script.py
+```
+
+You should see:
+
+```
+Welcome back, Cali!
+```
+
+---
+
+### 🧾 5. Cheat-Sheet Summary
+
+```
+# Standard script layout
+import <modules>
 
 # Constants
 CONSTANT_NAME = "value"
@@ -109,151 +134,254 @@ def function_name(args):
 # Guard Block
 if __name__ == "__main__":
     main()
-</code></pre>
-<hr>
+```
 
-</body>
-</html>
+---
 
-<p>Why is it structured like this --> if __name__ == "__main__":  </p>
-<html>
-<body>
+Excellent question — this line is one of Python’s most *mysterious-looking* ones, but once you understand the “why,” it suddenly makes perfect sense.
 
-<hr>
-<h2>🧠 What’s Going On</h2>
-<p>When Python runs a file, it sets a hidden variable called <code inline="">__name__</code>.<br>
-That variable tells Python <strong>how</strong> the file is being used.</p>
-<p>There are only two cases that matter:</p>
+Let’s decode it slowly.
 
-How you run the file | What __name__ becomes | What it means
--- | -- | --
-You run it directly (e.g. python myscript.py) | "__main__" | This file is the entry point — the main show
-You import it from another file | "the module’s name" (e.g. "myscript") | It’s being used as a library, not run
+---
 
+## 🧠 What’s Going On
 
-<p>Python checks:</p>
-<pre><code class="language-python">if __name__ == "__main__":
-</code></pre>
-<p>and only runs that code if the file is executed directly — not imported.</p>
-<hr>
-<h2>🔒 TL;DR Mental Model</h2>
-<ul>
-<li>
-<p>Think of <code inline="">__name__</code> as a <strong>name tag</strong> that Python gives every file.</p>
-</li>
-<li>
-<p>When you <em>run</em> the file: the tag says <code inline="">"__main__"</code>.</p>
-</li>
-<li>
-<p>When you <em>import</em> it: the tag says <code inline="">"helper"</code>, <code inline="">"utils"</code>, etc.</p>
-</li>
-<li>
-<p>The guard line is the <strong>bouncer at the door</strong> — it only lets main actions run when the file is the “main event.”</p>
-</li>
-</ul>
-<hr>
-<h3>🎯 Why It Matters</h3>
-<p>It lets your file act like <em>two things at once</em>:</p>
-<ol>
-<li>
-<p>A <strong>standalone script</strong> (you can run it directly).</p>
-</li>
-<li>
-<p>A <strong>reusable module</strong> (other scripts can import its functions safely).</p>
-</li>
-</ol>
-<p>That’s why every professional Python script you’ll ever see uses it.</p>
-<hr>
-<p>Would you like me to show you a quick <strong>before/after example</strong> — one file with and without the guard so you can see exactly how the output differs?</p></body></html><!--EndFragment-->
-</body>
-</html>
-<html>
-<body>
+When Python runs a file, it sets a hidden variable called `__name__`.
+That variable tells Python **how** the file is being used.
 
-<p>We’ll use two files just like real projects do:</p>
-<hr>
-<h2>🧩 Example 1: <em>Without</em> the Guard</h2>
-<p><strong><code inline="">helper.py</code></strong></p>
-<pre><code class="language-python">print("Helper loaded!")  # This runs immediately
+There are only two cases that matter:
+
+| How you run the file                                | What `__name__` becomes                   | What it means                                    |
+| --------------------------------------------------- | ----------------------------------------- | ------------------------------------------------ |
+| You **run it directly** (e.g. `python myscript.py`) | `"__main__"`                              | This file is the **entry point** — the main show |
+| You **import it** from another file                 | `"the module’s name"` (e.g. `"myscript"`) | It’s being **used as a library**, not run        |
+
+---
+
+## 🎭 Why Use the Guard
+
+Let’s imagine two files:
+
+**`helper.py`**
+
+```python
+def greet(name):
+    print(f"Hello, {name}!")
+
+print("Helper loaded!")  # runs automatically when imported
+```
+
+**`main.py`**
+
+```python
+import helper
+print("Main running...")
+helper.greet("Calitryx")
+```
+
+If you run:
+
+```bash
+python main.py
+```
+
+You’ll see:
+
+```
+Helper loaded!
+Main running...
+Hello, Calitryx!
+```
+
+👉 That first line happened because *everything at the top level* of `helper.py` runs **even when it’s imported**.
+
+---
+
+### 🧷 The Problem
+
+That’s fine for small demos, but imagine `helper.py` had:
+
+```python
+delete_all_files()
+```
+
+Now importing it accidentally triggers chaos. 😬
+
+---
+
+## 🧩 The Solution: The Guard
+
+We wrap our “main code” like this:
+
+```python
+def greet(name):
+    print(f"Hello, {name}!")
+
+if __name__ == "__main__":
+    print("Helper running directly.")
+    greet("Cali")
+```
+
+Now, behavior depends on *how* we use it:
+
+| Action                                  | Output                                      |
+| --------------------------------------- | ------------------------------------------- |
+| `python helper.py`                      | `Helper running directly.` → `Hello, Cali!` |
+| `python main.py` (which imports helper) | *(no output from helper)*                   |
+
+Python checks:
+
+```python
+if __name__ == "__main__":
+```
+
+and only runs that code if the file is executed directly — not imported.
+
+---
+
+## 🔒 TL;DR Mental Model
+
+* Think of `__name__` as a **name tag** that Python gives every file.
+* When you *run* the file: the tag says `"__main__"`.
+* When you *import* it: the tag says `"helper"`, `"utils"`, etc.
+* The guard line is the **bouncer at the door** — it only lets main actions run when the file is the “main event.”
+
+---
+
+### 🎯 Why It Matters
+
+It lets your file act like *two things at once*:
+
+1. A **standalone script** (you can run it directly).
+2. A **reusable module** (other scripts can import its functions safely).
+
+That’s why every professional Python script you’ll ever see uses it.
+
+---
+
+Perfect 👏 — let’s *see* it in action.
+Below are two small examples: **one without the guard**, and **one with it**.
+
+We’ll use two files just like real projects do:
+
+---
+
+## 🧩 Example 1: *Without* the Guard
+
+**`helper.py`**
+
+```python
+print("Helper loaded!")  # This runs immediately
 
 def greet(name):
     print(f"Hello, {name}!")
-</code></pre>
-<p><strong><code inline="">main.py</code></strong></p>
-<pre><code class="language-python">import helper
+```
+
+**`main.py`**
+
+```python
+import helper
 
 print("Main running...")
 helper.greet("Calitryx")
-</code></pre>
-<h3>Run it:</h3>
-<pre><code class="language-bash">python main.py
-</code></pre>
-<h3>Output:</h3>
-<pre><code>Helper loaded!
+```
+
+### Run it:
+
+```bash
+python main.py
+```
+
+### Output:
+
+```
+Helper loaded!
 Main running...
 Hello, Calitryx!
-</code></pre>
-<hr>
-<h3>❗ What Happened</h3>
-<p>When you imported <code inline="">helper</code>, Python executed <em>everything</em> in it — including the top-level <code inline="">print("Helper loaded!")</code>.</p>
-<p>That means just <strong>importing</strong> the module already did something.<br>
-Not always what you want — especially in larger systems.</p>
-<hr>
-<h2>🧩 Example 2: <em>With</em> the Guard</h2>
-<p><strong><code inline="">helper.py</code></strong></p>
-<pre><code class="language-python">def greet(name):
+```
+
+---
+
+### ❗ What Happened
+
+When you imported `helper`, Python executed *everything* in it — including the top-level `print("Helper loaded!")`.
+
+That means just **importing** the module already did something.
+Not always what you want — especially in larger systems.
+
+---
+
+## 🧩 Example 2: *With* the Guard
+
+**`helper.py`**
+
+```python
+def greet(name):
     print(f"Hello, {name}!")
 
 if __name__ == "__main__":
     print("Helper running directly!")
     greet("Cali")
-</code></pre>
-<p><strong><code inline="">main.py</code></strong></p>
-<pre><code class="language-python">import helper
+```
+
+**`main.py`**
+
+```python
+import helper
 
 print("Main running...")
 helper.greet("Calitryx")
-</code></pre>
-<hr>
-<h3>Run it:</h3>
-<pre><code class="language-bash">python main.py
-</code></pre>
-<h3>Output:</h3>
-<pre><code>Main running...
+```
+
+---
+
+### Run it:
+
+```bash
+python main.py
+```
+
+### Output:
+
+```
+Main running...
 Hello, Calitryx!
-</code></pre>
-<p>Now if you run the helper file <em>directly</em>:</p>
-<pre><code class="language-bash">python helper.py
-</code></pre>
-<p>You’ll get:</p>
-<pre><code>Helper running directly!
+```
+
+Now if you run the helper file *directly*:
+
+```bash
+python helper.py
+```
+
+You’ll get:
+
+```
+Helper running directly!
 Hello, Cali!
-</code></pre>
-<hr>
-<h3>🧠 Pattern Takeaway</h3>
+```
 
-Situation | __name__ value | Code under guard runs? | Result
--- | -- | -- | --
-Run file directly | "__main__" | ✅ Yes | Runs script
-Import file | "helper" | ❌ No | Only functions load
+---
 
+### 🧠 Pattern Takeaway
 
-<hr>
-<h3>🔧 Why This Matters for You</h3>
-<p>Once your scripts grow (like the file normalizer or folder walker you mentioned), you’ll want to:</p>
-<ul>
-<li>
-<p>define your logic in functions,</p>
-</li>
-<li>
-<p>and protect your <em>run section</em> with this guard.</p>
-</li>
-</ul>
-<p>That way you can later import your script into other tools (like your AI pipeline) without it executing automatically.</p>
-<hr>
+| Situation         | `__name__` value | Code under guard runs? | Result              |
+| ----------------- | ---------------- | ---------------------- | ------------------- |
+| Run file directly | `"__main__"`     | ✅ Yes                  | Runs script         |
+| Import file       | `"helper"`       | ❌ No                   | Only functions load |
 
-</body>
-</html>
+---
+
+### 🔧 Why This Matters for You
+
+Once your scripts grow (like the file normalizer or folder walker you mentioned), you’ll want to:
+
+* define your logic in functions,
+* and protect your *run section* with this guard.
+
+That way you can later import your script into other tools (like your AI pipeline) without it executing automatically.
+
+---
 Great question — the names look similar but mean different things.
 
 ### The short answer
@@ -300,7 +428,6 @@ if __name__ == "__main__":  # only runs on direct execution
 
 * A file named `package/__main__.py` runs if you do `python -m package`. Inside it you’ll still use the same guard pattern if you want to allow importing without auto-run.
 
-If you want, I can show a tiny package example with `__main__.py` next, or we can roll into Lesson 2 (variables + flow) and start building a `main()`-driven script.
 Pretty much, yes—that exact line (with the double underscores) is the standard, idiomatic pattern:
 
 ```python
@@ -338,8 +465,6 @@ if __name__ == "__main__":
 Package note
 
 * For `python -m yourpackage`, Python runs `yourpackage/__main__.py`. Inside that file you can still use the same guard if you want to allow importing it without auto-running.
-
-If this is clear, we can roll into Lesson 2 (Variables + Flow) and wire up a tiny `main()` that reads a filename from args and prints a count—your first real script scaffold.
 
 Short answer: **no**—only files that you might run directly need it.
 Use the guard **when a file can act as both** a runnable script **and** an importable module. Skip it for pure helper modules.
@@ -395,8 +520,6 @@ mytool/
 ├─ core.py                # optional guard for demo/tests
 └─ __main__.py            # yes: entrypoint for `python -m mytool`
 ```
-
-If you want, we can set up a tiny two-file project next (entrypoint + helpers) so you can feel the difference in practice.
 
 Great question. `__init__.py` is the file that turns a folder into a **package** (i.e., something you can `import`). Think of it as the package’s “front desk.”
 
@@ -455,7 +578,6 @@ Now importing feels clean:
 from mypkg import useful_fn, __version__
 ```
 
-If you want, next I can show how `__init__.py` + `__main__.py` work together so `python -m mypkg` runs your tool while still offering a tidy import API.
 Awesome — here’s a tiny, concrete example showing how `__init__.py` (public API) and `__main__.py` (runnable entrypoint) work together.
 
 ---
@@ -585,8 +707,6 @@ Output:
 * Change `count_words` to return a dict like `{"words": N, "chars": M}` and have `__main__.py` print both.
 * Add `--json` to print a JSON object instead of plain text when requested.
 
-If you want, I can turn that into a step-by-step exercise next and we’ll build it together.
-
 Short answer: **it can be empty**—and sometimes you don’t even need the file at all.
 
 ### What’s valid
@@ -613,6 +733,18 @@ Short answer: **it can be empty**—and sometimes you don’t even need the file
 * **Small/solo project:** add an (initially) **empty `__init__.py`** for clarity.
 * **Monorepo/shared package spread across dirs:** consider **no file** (namespace package).
 * Only add code later when you *actually* need it.
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
