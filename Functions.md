@@ -66,19 +66,22 @@ return | sends a value back | return message
 
 Without functions:
 
+```python
 print("Hello, Cali!")
 print("Hello, Kaelen!")
 print("Hello, Lyra!")
+```
 
 
 With a function:
 
+```python
 def greet(name):
     print(f"Hello, {name}!")
 
 for person in ["Cali", "Kaelen", "Lyra"]:
     greet(person)
-
+```
 
 Now it’s reusable, clean, and changeable in one spot.
 
@@ -105,12 +108,13 @@ print() shows text — good for debugging.
 
 return sends data back — good for logic.
 
+```python
 def add(a, b):
     return a + b
 
 result = add(5, 3)
 print(result)  # 8
-
+```
 
 If you only print:
 
