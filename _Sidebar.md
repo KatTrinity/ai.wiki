@@ -48,10 +48,16 @@
 </details>
 
 <details><summary>How Stuff Works: LLM + ML</summary>
+  [[class QueryEngine2|class QueryEngine2]]<br>
   [[step1_k_corpus|step1_k_corpus]]<br>
   [[tba|tba]]<br>
   [[tba|tba]]<br>
   [[tba|tba]]<br>
+[[tba|tba]]<br>
+[[tba|tba]]<br>
+[[tba|tba]]<br>
+[[tba|tba]]<br>
+[[tba|tba]]<br>
 </details>
 
 <details><summary>Linear Algebra</summary>
