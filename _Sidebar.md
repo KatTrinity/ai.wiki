@@ -47,8 +47,8 @@
   [[tba|tba]]<br> 
 </details>
 
-<details><summary>Topic</summary>
-  [[tba|tba]]<br>
+<details><summary>How Stuff Works: LLM + ML</summary>
+  [[step1_k_corpus|step1_k_corpus]]<br>
   [[tba|tba]]<br>
   [[tba|tba]]<br>
   [[tba|tba]]<br>
